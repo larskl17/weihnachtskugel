@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Eure Weihnachtskugel</title>
+<meta name="claude:search" content="Ein kleines weihnachtliches Überraschungsspiel auf Deutsch. Man bemalt eine große Christbaumkugel mit dem Finger, setzt Schneeflocken, Blätter und Goldperlen darauf und dreht sie, bis sich das Geschenk zeigt. Dunkelgrüne Tannenzweige mit Lichtern, in der Mitte eine glänzende Kugel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--fir:#0d3529;--cream:#fff6e4;--red:#b3201f;--gold:#f0bf55}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--fir);color:var(--cream);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1{font:400 clamp(32px,6.5vw,50px)/1.05 "Berkshire Swash",Georgia,serif;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#wald,#ofen{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#ofen{background:#a91d12;opacity:0;transition:opacity 1.6s}
+.pizza #ofen{opacity:1}
+.licht{animation:f 3.4s ease-in-out infinite alternate}
+@keyframes f{from{opacity:.45}to{opacity:1}}
+#schnee i{position:fixed;top:-12px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.7;pointer-events:none;animation:s linear infinite}
+@keyframes s{to{transform:translate(40px,105vh)}}
+.pizza #schnee{display:none}
+main{position:relative;min-height:100%;display:grid;grid-template-rows:auto minmax(290px,1fr) auto;gap:10px;padding:clamp(18px,3.5vh,36px) 16px clamp(18px,3.5vh,32px);text-align:center;justify-items:center}
+header{position:relative;z-index:1;max-width:620px;display:grid;gap:8px;min-height:92px;align-content:start}
+#stage{position:relative;width:100%;height:100%}
+#stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;user-select:none;-webkit-user-select:none}
+#hit{touch-action:none;cursor:pointer}
+footer{max-width:560px;width:100%;display:grid;gap:12px;justify-items:center;align-content:start;min-height:96px}
+#was{font-size:19px;font-weight:700;line-height:1.35}
+#punkte{display:flex;gap:9px;list-style:none;margin:0;padding:0}
+#punkte li{width:15px;height:15px;border-radius:50%;border:2px solid var(--gold)}
+#punkte li.an{background:var(--gold)}
+.pizza #punkte{display:none}
+</style>
+<svg id="wald" viewBox="0 0 900 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div id="ofen"></div>
+<div id="schnee" aria-hidden="true"></div>
+<main>
+<header>
+<h1 id="titel">Eure Weihnachtskugel</h1>
+<p id="unter">Darin versteckt sich euer Geschenk. Schmückt sie fertig, dann zeigt es sich.</p>
+</header>
+<style>
+#ast,#kappe,#glanz,#kugel,#farbe{transition:opacity .9s,transform 1.1s cubic-bezier(.5,-.3,.7,1)}
+.pizza #ast{opacity:0;transform:translateY(-160px)}
+.pizza #kappe{opacity:0;transform:translateY(-300px)}
+.pizza #glanz,.pizza #kugel,.pizza #farbe{opacity:0}
+#teller{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .6s 1.3s,transform .8s 1.3s cubic-bezier(.2,1.5,.5,1)}
+.pizza #teller{opacity:1;transform:none}
+#teig{opacity:0;transition:opacity 1s .2s}
+.pizza #teig{opacity:1}
+.x,.p{transform-box:fill-box;transform-origin:center;transition:opacity .7s .6s,transform .9s .6s cubic-bezier(.2,1.5,.5,1)}
+.p{opacity:0;transform:scale(.3)}
+.pizza .p{opacity:1;transform:none}
+.pizza .x{opacity:0;transform:scale(.3)}
+.neu .x{animation:rein .35s cubic-bezier(.2,1.7,.5,1)}
+@keyframes rein{from{transform:scale(0)}}
+#stueck{transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+#haengt{transform-origin:200px 45px;animation:pendel 5s ease-in-out infinite alternate}
+@keyframes pendel{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+.pizza #haengt,.ruhig #haengt{animation:none}
+#dampf path{opacity:0}
+.pizza #dampf path{animation:d 3.2s 2.6s ease-out infinite}
+.pizza #dampf path:nth-child(2){animation-delay:3.4s}
+.pizza #dampf path:nth-child(3){animation-delay:4.3s}
+@keyframes d{0%{opacity:0;transform:translateY(24px)}40%{opacity:.6}100%{opacity:0;transform:translateY(-26px)}}
+</style>
+<div id="stage">
+<svg id="svg" viewBox="0 -8 400 453" role="img" aria-label="Eine große Christbaumkugel an einem Tannenzweig">
+<defs>
+<radialGradient id="gS" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#cfd8d6"/><stop offset="1" stop-color="#6d8080"/></radialGradient>
+<radialGradient id="gR" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ee4438"/><stop offset=".5" stop-color="#c4201f"/><stop offset="1" stop-color="#7c0d18"/></radialGradient>
+<radialGradient id="gD" cx=".4" cy=".36" r=".64"><stop offset=".55" stop-color="#1c0d18" stop-opacity="0"/><stop offset="1" stop-color="#1c0d18" stop-opacity=".55"/></radialGradient>
+<radialGradient id="gT"><stop offset=".8" stop-color="#c97a2c"/><stop offset=".9" stop-color="#f6cd86"/><stop offset="1" stop-color="#cf8433"/></radialGradient>
+<radialGradient id="gG" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff3bf"/><stop offset=".5" stop-color="#f0bf55"/><stop offset="1" stop-color="#a86f16"/></radialGradient>
+<linearGradient id="gK"><stop offset="0" stop-color="#a86f16"/><stop offset=".4" stop-color="#ffe9a3"/><stop offset="1" stop-color="#a86f16"/></linearGradient>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="460"><path id="strich" fill="none" stroke="#fff" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/><circle id="voll" cx="200" cy="250" r="0" fill="#fff"/></mask>
+<clipPath id="cA"><path d="M200 250L420 250A220 220 0 1 0 310 440.500Z" transform="rotate(20 200 250)"/></clipPath>
+<clipPath id="cB"><path d="M200 250L420 250A220 220 0 0 1 310 440.500Z" transform="rotate(20 200 250)"/></clipPath>
+</defs>
+<g id="teller"><circle cx="203" cy="256" r="186" fill="#6d0d07" opacity=".5"/><circle cx="200" cy="250" r="184" fill="#fff6e4"/><circle cx="200" cy="250" r="176" fill="none" stroke="#2d6b4a" stroke-width="3"/><circle cx="200" cy="250" r="160" fill="#eadcc0"/></g>
+<g id="ast"></g>
+<g id="haengt">
+<g id="kappe"><path d="M200 92C200 74 213 74 213 60S198 42 192 53" fill="none" stroke="#f0bf55" stroke-width="4" stroke-linecap="round"/><rect x="176" y="86" width="48" height="26" rx="5" fill="url(#gK)"/></g>
+<g id="dreh">
+<circle id="kugel" cx="200" cy="250" r="150" fill="url(#gS)"/>
+<circle id="farbe" cx="200" cy="250" r="150" fill="url(#gR)" mask="url(#m)"/>
+<g id="pz"><g id="teig"></g><g id="deko"></g></g>
+</g>
+<g id="glanz" pointer-events="none"><circle cx="200" cy="250" r="150" fill="url(#gD)"/><path d="M92 208C100 168 128 138 164 128C150 146 118 168 106 212Q98 220 92 208Z" fill="#fff" opacity=".6"/></g>
+<circle id="hit" cx="200" cy="250" r="158" fill="transparent"/>
+</g>
+<g id="dampf" fill="none" stroke="#fff6e4" stroke-width="6" stroke-linecap="round"><path d="M150 150q-14-18 0-36t0-36"/><path d="M200 135q-14-18 0-36t0-36"/><path d="M250 150q-14-18 0-36t0-36"/></g>
+</svg>
+</div>
+<footer aria-live="polite">
+<p id="was">Malt die Kugel rot an: Wischt mit dem Finger darüber.</p>
+<ul id="punkte" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ul>
+</footer>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),B=document.body,CX=200,CY=250;
+const ruhe=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+// Tannenzweige
+const zweig=(x,y,w,len,n,c,s)=>{let d='';const a=w*Math.PI/180;
+  for(let k=0;k<len;k+=5){const px=x+Math.cos(a)*k,py=y+Math.sin(a)*k+k*k*.00035,l=n*(1-.55*k/len)*(.8+rnd()*.4);
+    for(const v of[-1,1]){const b=a+v*(.75+rnd()*.3);d+=`M${px.toFixed(1)} ${py.toFixed(1)}l${(Math.cos(b)*l).toFixed(1)} ${(Math.sin(b)*l).toFixed(1)}`}}
+  return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${s}" stroke-linecap="round"/>`};
+let w='';
+for(const[c,n,s]of[['#124234',62,5],['#185241',56,5],['#0a2a20',60,6]])
+  for(let i=0;i<13;i++){const l=i%2;w+=zweig(l?930:-30,i*76-40+rnd()*40,l?165-rnd()*24:15+rnd()*24,470+rnd()*90,n,c,s)}
+for(let i=0;i<26;i++){const x=20+rnd()*860,y=215+rnd()*420,c=['#ffd77a','#ffe9b8','#ff9d6b'][i%3];
+  w+=`<g class="licht" style="animation-delay:-${(rnd()*4).toFixed(1)}s"><circle cx="${x}" cy="${y}" r="17" fill="${c}" opacity=".16"/><circle cx="${x}" cy="${y}" r="5.500" fill="${c}"/></g>`}
+$('wald').innerHTML=w;
+$('ast').innerHTML=zweig(-560,-30,1,470,44,'#1f6a4f',4.5)+zweig(960,-28,179,470,44,'#2a7d5d',4.5)+zweig(-120,30,3,420,44,'#1f6a4f',4.5)+zweig(520,34,177,420,44,'#2a7d5d',4.5)+'<path d="M-900 -40Q-400 -20-120 30Q200 62 520 34Q800-20 1300-40" stroke="#5a3a22" stroke-width="6" fill="none"/>';
+$('schnee').innerHTML=Array.from({length:14},()=>`<i style="left:${(rnd()*100).toFixed(0)}%;animation-duration:${(9+rnd()*9).toFixed(1)}s;animation-delay:-${(rnd()*18).toFixed(1)}s"></i>`).join('');
+
+// Der versteckte Teil
+const ring=(r,j,n)=>{let p=[];for(let i=0;i<n;i++){const a=i/n*2*Math.PI,q=r+(rnd()-.5)*j;p.push([CX+Math.cos(a)*q,CY+Math.sin(a)*q])}
+  const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2].map(v=>v.toFixed(1)).join(' ');
+  return 'M'+m(p[n-1],p[0])+p.map((q,i)=>`Q${q[0].toFixed(1)} ${q[1].toFixed(1)} ${m(q,p[(i+1)%n])}`).join('')+'Z'};
+let t=`<path d="${ring(153,9,20)}" fill="url(#gT)"/>`;
+for(let i=0;i<34;i++){const a=rnd()*360,r=136+rnd()*13;t+=`<ellipse cx="${CX+r}" cy="${CY}" rx="${2+rnd()*4}" ry="${3+rnd()*7}" fill="#5b2a10" opacity="${.3+rnd()*.45}" transform="rotate(${a} ${CX} ${CY})"/>`}
+t+=`<path d="${ring(129,9,22)}" fill="#a82a10"/><path d="${ring(124,9,22)}" fill="#d2401c"/>`;
+for(let i=0;i<16;i++){const a=rnd()*6.28,r=rnd()*105;t+=`<ellipse cx="${CX+Math.cos(a)*r}" cy="${CY+Math.sin(a)*r}" rx="${8+rnd()*14}" ry="${5+rnd()*8}" fill="${i%2?'#e8642c':'#b9300f'}" opacity=".55"/>`}
+$('teig').innerHTML=t;
+
+const arm='M0 0V-19M0-11l-6-6M0-11l6-6';
+const BILD={
+ flocke:()=>`<g class="x"><circle r="20" fill="#fff" opacity="0"/>${[0,60,120,180,240,300].map(a=>`<path d="${arm}" transform="rotate(${a})" stroke="#fff" stroke-width="3.200" stroke-linecap="round" fill="none"/>`).join('')}</g>
+ <g class="p"><path d="M-27-4C-30-22-8-27 4-23S30-17 27 1 14 25-3 23-25 13-27-4Z" fill="#f2dfae"/><path d="M-22-4C-24-18-6-22 4-19S25-13 22 1 11 20-3 18-20 10-22-4Z" fill="#fffaf0"/><ellipse cx="7" cy="-6" rx="6" ry="4" fill="#d9943e" opacity=".55"/><ellipse cx="-8" cy="7" rx="4" ry="3" fill="#d9943e" opacity=".45"/></g>`,
+ blatt:()=>`<g class="x"><path d="M0-24Q3-17 11-17 7-10 13-5 7-1 12 6 5 7 7 14 1 14 0 24-1 14-7 14-5 7-12 6-7-1-13-5-7-10-11-17-3-17 0-24Z" fill="#1f8a4c"/><path d="M0-19V20" stroke="#a9e3b4" stroke-width="1.800"/></g>
+ <g class="p"><path d="M0-25C17-17 19 6 0 25-19 6-17-17 0-25Z" fill="#2f7d2c"/><path d="M0-25C-17-17-19 6 0 25Z" fill="#4da23f"/><path d="M0-21V22M0-8l8-5M0-8l-8-5M0 4l9-5M0 4l-9-5" stroke="#bfe39a" stroke-width="1.400" fill="none"/></g>`,
+ perle:()=>`<g class="x"><circle r="11" fill="url(#gG)"/></g>
+ <g class="p"><circle r="16" fill="#a3160d"/><circle r="13.500" fill="#ef4a2b"/>${[0,120,240].map(a=>`<g transform="rotate(${a})"><ellipse cy="-7" rx="4.500" ry="3.600" fill="#ff9a5c"/><circle cx="-1.500" cy="-7" r="1.100" fill="#ffe9a8"/><circle cx="1.800" cy="-6.500" r="1.100" fill="#ffe9a8"/></g>`).join('')}</g>`};
+
+const SCHRITTE=[
+ {k:'farbe',txt:()=>'Malt die Kugel rot an: Wischt mit dem Finger darüber.'},
+ {k:'flocke',n:6,txt:r=>`Lasst es schneien: Tippt auf die Kugel. Noch ${r} ${r>1?'Schneeflocken':'Schneeflocke'}.`},
+ {k:'blatt',n:5,txt:r=>`Jetzt ein paar Stechpalmenblätter. Noch ${r}.`},
+ {k:'perle',n:5,txt:r=>`Und Goldperlen für den Glanz. Noch ${r}.`},
+ {k:'drehen',n:3,txt:r=>['','Hinweis: Kommt lieber hungrig. Noch eine Runde!','Hinweis: Es ist gar kein Christbaumschmuck. Noch zwei Runden.','Fertig geschmückt! Dreht die Kugel drei Runden im Kreis.'][r]}];
+
+let st={s:0,items:[],r:0,ende:false},winkel=0,summe=0,sperre=false,lauf=0;
+const gitter=[];for(let x=-140;x<=140;x+=20)for(let y=-140;y<=140;y+=20)if(x*x+y*y<=140*140)gitter.push([CX+x,CY+y,0]);
+let weg='';
+const zahl=k=>st.items.filter(i=>i.k===k).length;
+const stelle=i=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform',`translate(${i.x.toFixed(1)} ${i.y.toFixed(1)}) rotate(${i.a})`);g.innerHTML=BILD[i.k]();$('deko').append(g);return g};
+const dreh=a=>{winkel=a;$('dreh').setAttribute('transform',`rotate(${a.toFixed(2)} ${CX} ${CY})`)};
+
+function zeig(){
+  [...$('punkte').children].forEach((e,i)=>e.classList.toggle('an',i<st.s));
+  if(st.ende)return;
+  const c=SCHRITTE[st.s],rest=c.k==='drehen'?c.n-st.r:c.n?c.n-zahl(c.k):0;
+  $('was').textContent=c.txt(rest);
+  B.classList.toggle('ruhig',c.k==='drehen');
+}
+const weiter=()=>{st.s++;zeig()};
+function voll(){$('voll').setAttribute('r',160)}
+function gemalt(){voll();malt=null;weiter()}
+
+function setzen(x,y){
+  const c=SCHRITTE[st.s];if(!BILD[c.k]||zahl(c.k)>=c.n)return;
+  // nächster freier Platz neben dem Finger, damit nichts übereinander liegt
+  let best=null,bw=1e9;
+  for(let i=-108;i<=108;i+=6)for(let j=-108;j<=108;j+=6){if(i*i+j*j>106*106)continue;
+    const px=CX+i,py=CY+j,ab=Math.min(99,...st.items.map(o=>Math.hypot(o.x-px,o.y-py)));
+    const wert=Math.hypot(px-x,py-y)+(ab<37?(37-ab)*40:0);if(wert<bw){bw=wert;best=[px,py]}}
+  const it={k:c.k,x:best[0],y:best[1],a:Math.round(Math.random()*360)};
+  st.items.push(it);stelle(it).classList.add('neu');
+  if(zahl(c.k)>=c.n)weiter();else zeig();
+}
+
+function animiere(ziel,ms,fertig){
+  if(ruhe){dreh(ziel);return fertig()}
+  const von=winkel,t0=performance.now(),ich=++lauf;
+  const f=t=>{if(ich!==lauf)return;const q=Math.min(1,Math.max(0,(t-t0)/ms)),e=q<.5?2*q*q:1-2*(1-q)*(1-q);dreh(von+(ziel-von)*e);q<1?requestAnimationFrame(f):fertig()};
+  requestAnimationFrame(f);
+}
+function runde(){st.r++;summe=0;if(st.r>=3){packen=null;finale()}else zeig()}
+function finale(){
+  sperre=true;st.ende=true;st.s=5;zeig();
+  $('titel').textContent='Moment mal …';$('unter').textContent='';$('was').textContent='Da passiert etwas mit eurer Kugel.';
+  setTimeout(()=>{B.classList.add('pizza');animiere(Math.ceil(winkel/360)*360+720,2400,()=>setTimeout(ergebnis,ruhe?0:500))},ruhe?0:900);
+}
+function ergebnis(){
+  B.classList.add('pizza');$('hit').style.display='none';
+  $('titel').textContent='Giro Pizza bei L’Artista!';
+  $('unter').textContent='Das war nie eine Weihnachtskugel. Das ist euer Geschenk.';
+  $('was').textContent='„Giro“ heißt Runde. Drei habt ihr schon gedreht, die nächsten dreht die Pizza: Runde um Runde, bis keiner mehr kann. Frohe Weihnachten!';
+  $('svg').setAttribute('aria-label','Eine Pizza mit Mozzarella, Basilikum und Tomaten auf einem Teller');
+  // ein Stück herausziehen
+  const pz=$('pz'),s=pz.cloneNode(true),hut=document.createElementNS('http://www.w3.org/2000/svg','g');
+  s.removeAttribute('id');s.querySelectorAll('[id]').forEach(e=>{e.removeAttribute('id');e.style.opacity=1});
+  s.setAttribute('clip-path','url(#cB)');pz.setAttribute('clip-path','url(#cA)');
+  hut.id='stueck';hut.append(s);$('dreh').append(hut);
+  hut.getBoundingClientRect();requestAnimationFrame(()=>hut.style.transform='translate(15px,20px)');
+  sperre=false;
+}
+
+let malt=null,packen=null;
+const ort=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('hit').getScreenCTM().inverse());return[p.x,p.y]};
+function pinsel(a,b){
+  weg+=`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${(b[1]+.1).toFixed(1)}`;$('strich').setAttribute('d',weg);
+  const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/12)+1;
+  for(let i=0;i<=n;i++){const x=a[0]+(b[0]-a[0])*i/n,y=a[1]+(b[1]-a[1])*i/n;for(const g of gitter)if(Math.hypot(g[0]-x,g[1]-y)<42)g[2]=1}
+  if(gitter.filter(g=>g[2]).length/gitter.length>.8)gemalt();
+}
+const hit=$('hit');
+hit.addEventListener('pointerdown',e=>{
+  if(sperre||st.ende)return;e.preventDefault();try{hit.setPointerCapture(e.pointerId)}catch{}
+  const p=ort(e),k=SCHRITTE[st.s].k;
+  if(k==='farbe'){malt=p;pinsel(p,p)}
+  else if(k==='drehen')packen=Math.atan2(p[1]-CY,p[0]-CX);
+  else setzen(...p);
+});
+hit.addEventListener('pointermove',e=>{
+  if(sperre)return;const p=ort(e);
+  if(malt){const v=malt;malt=p;pinsel(v,p)}
+  else if(packen!==null){const a=Math.atan2(p[1]-CY,p[0]-CX);let d=(a-packen)*180/Math.PI;if(d>180)d-=360;if(d<-180)d+=360;
+    packen=a;dreh(winkel+d);summe+=d;if(Math.abs(summe)>=360)runde()}
+});
+for(const n of['pointerup','pointercancel'])hit.addEventListener(n,()=>{malt=null;packen=null});
+
+window.claude?.hot?.snapshot(()=>st);
+const start=d=>{if(d&&Array.isArray(d.items)){st=d;if(st.s>0)voll();st.items.forEach(stelle)}if(st.ende)ergebnis();zeig()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
